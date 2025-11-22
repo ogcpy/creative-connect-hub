@@ -1,51 +1,79 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
 
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+      setIsOpen(false);
+    }
+  };
+
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" className="text-xl font-bold text-foreground hover:text-primary transition-colors">
+          <button
+            onClick={() => scrollToSection("home")}
+            className="text-xl font-bold text-foreground hover:text-primary transition-colors"
+          >
             WhatsYourArt
-          </Link>
+          </button>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
-            <Link to="/" className="text-foreground hover:text-primary transition-colors">
+            <button
+              onClick={() => scrollToSection("home")}
+              className="text-foreground hover:text-primary transition-colors"
+            >
               Home
-            </Link>
-            <Link to="/clients" className="text-foreground hover:text-primary transition-colors">
+            </button>
+            <button
+              onClick={() => scrollToSection("clients")}
+              className="text-foreground hover:text-primary transition-colors"
+            >
               Clients
-            </Link>
-            <Link to="/creatives" className="text-foreground hover:text-primary transition-colors">
+            </button>
+            <button
+              onClick={() => scrollToSection("creatives")}
+              className="text-foreground hover:text-primary transition-colors"
+            >
               Creatives
-            </Link>
-            <Link to="/about" className="text-foreground hover:text-primary transition-colors">
+            </button>
+            <button
+              onClick={() => scrollToSection("about")}
+              className="text-foreground hover:text-primary transition-colors"
+            >
               About
-            </Link>
-            <Link to="/contact" className="text-foreground hover:text-primary transition-colors">
+            </button>
+            <button
+              onClick={() => scrollToSection("contact")}
+              className="text-foreground hover:text-primary transition-colors"
+            >
               Contact
-            </Link>
-            <Link to="/clients">
-              <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
-                Find Talent
-              </Button>
-            </Link>
+            </button>
+            <Button
+              onClick={() => scrollToSection("clients")}
+              className="bg-primary text-primary-foreground hover:bg-primary/90"
+            >
+              Find Talent
+            </Button>
           </div>
 
           {/* Mobile Menu Button */}
           <div className="flex items-center gap-4 md:hidden">
-            <Link to="/clients">
-              <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
-                Find Talent
-              </Button>
-            </Link>
+            <Button
+              size="sm"
+              onClick={() => scrollToSection("clients")}
+              className="bg-primary text-primary-foreground hover:bg-primary/90"
+            >
+              Find Talent
+            </Button>
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="text-foreground hover:text-primary transition-colors"
@@ -60,41 +88,36 @@ const Navigation = () => {
         {isOpen && (
           <div className="md:hidden py-4 border-t border-border">
             <div className="flex flex-col gap-4">
-              <Link
-                to="/"
-                className="text-foreground hover:text-primary transition-colors py-2"
-                onClick={() => setIsOpen(false)}
+              <button
+                onClick={() => scrollToSection("home")}
+                className="text-foreground hover:text-primary transition-colors py-2 text-left"
               >
                 Home
-              </Link>
-              <Link
-                to="/clients"
-                className="text-foreground hover:text-primary transition-colors py-2"
-                onClick={() => setIsOpen(false)}
+              </button>
+              <button
+                onClick={() => scrollToSection("clients")}
+                className="text-foreground hover:text-primary transition-colors py-2 text-left"
               >
                 Clients
-              </Link>
-              <Link
-                to="/creatives"
-                className="text-foreground hover:text-primary transition-colors py-2"
-                onClick={() => setIsOpen(false)}
+              </button>
+              <button
+                onClick={() => scrollToSection("creatives")}
+                className="text-foreground hover:text-primary transition-colors py-2 text-left"
               >
                 Creatives
-              </Link>
-              <Link
-                to="/about"
-                className="text-foreground hover:text-primary transition-colors py-2"
-                onClick={() => setIsOpen(false)}
+              </button>
+              <button
+                onClick={() => scrollToSection("about")}
+                className="text-foreground hover:text-primary transition-colors py-2 text-left"
               >
                 About
-              </Link>
-              <Link
-                to="/contact"
-                className="text-foreground hover:text-primary transition-colors py-2"
-                onClick={() => setIsOpen(false)}
+              </button>
+              <button
+                onClick={() => scrollToSection("contact")}
+                className="text-foreground hover:text-primary transition-colors py-2 text-left"
               >
                 Contact
-              </Link>
+              </button>
             </div>
           </div>
         )}
