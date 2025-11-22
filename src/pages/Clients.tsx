@@ -167,7 +167,7 @@ const Clients = () => {
               <div>
                 <Label className="text-foreground mb-3 block">What talent do you need</Label>
                 <div className="space-y-3">
-                  {["Dancers", "Music artists", "Other"].map((talent) => (
+                  {["Dancers", "Music artists", "Photographers", "Videographers", "Other"].map((talent) => (
                     <div key={talent} className="flex items-center space-x-2">
                       <Checkbox
                         id={talent}
