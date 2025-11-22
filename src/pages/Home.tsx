@@ -108,6 +108,30 @@ const Home = () => {
                 </Button>
               </Link>
             </Card>
+
+            <Card className="p-8 bg-card border-primary/20 hover:border-primary transition-colors">
+              <h3 className="text-2xl font-bold mb-3 text-foreground">Photographers</h3>
+              <p className="text-muted-foreground mb-6">
+                Event, portrait and creative photographers
+              </p>
+              <Link to="/clients">
+                <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
+                  Request this talent
+                </Button>
+              </Link>
+            </Card>
+
+            <Card className="p-8 bg-card border-primary/20 hover:border-primary transition-colors">
+              <h3 className="text-2xl font-bold mb-3 text-foreground">Videographers</h3>
+              <p className="text-muted-foreground mb-6">
+                Music videos, events and content creators
+              </p>
+              <Link to="/clients">
+                <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
+                  Request this talent
+                </Button>
+              </Link>
+            </Card>
           </div>
         </div>
       </section>

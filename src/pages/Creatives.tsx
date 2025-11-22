@@ -148,7 +148,9 @@ const Creatives = () => {
                   <SelectContent>
                     <SelectItem value="dancer">Dancer</SelectItem>
                     <SelectItem value="music-artist">Music artist</SelectItem>
-                    <SelectItem value="both">Both</SelectItem>
+                    <SelectItem value="photographer">Photographer</SelectItem>
+                    <SelectItem value="videographer">Videographer</SelectItem>
+                    <SelectItem value="multiple">Multiple disciplines</SelectItem>
                     <SelectItem value="other">Other</SelectItem>
                   </SelectContent>
                 </Select>
